@@ -449,9 +449,10 @@ void Frsky_init_clone(void)
 								used += MAX_SPORT_BUFFER - SportHead ;
 							else
 								used -= SportHead ;
-							if ( used < (MAX_SPORT_BUFFER>>1) )
-							{
+							if ( used < (MAX_SPORT_BUFFER>>1) && IS_DATA_BUFFER_LOW_on )
+							{// The status at once: the radio sends again
 								DATA_BUFFER_LOW_off;
+								SEND_MULTI_STATUS_on;
 								debugln("Ok buf:%d",used);
 							}
 						}

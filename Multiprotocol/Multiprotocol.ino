@@ -728,7 +728,7 @@ void SportQueue(const uint8_t *b)
 		}
 		used += len;
 	}
-	if ( used >= MAX_SPORT_BUFFER-(MAX_SPORT_BUFFER>>2) )
+	if ( used >= MAX_SPORT_BUFFER-(MAX_SPORT_BUFFER>>2) && IS_DATA_BUFFER_LOW_off )
 	{
 		DATA_BUFFER_LOW_on;
 		//Send Multi Status ASAP to inform the TX (Update_All() calls Update_Telem() next)

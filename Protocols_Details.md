@@ -116,7 +116,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [J6Pro](Protocols_Details.md#J6Pro---22)||22|||||||||CYRF6936|
 [JIABAILE](Protocols_Details.md#JIABAILE---102)||102|Std|Gyro|||||||NRF24L01|XN297
 [JJRC345](Protocols_Details.md#JJRC345---71)||71|JJRC345|SkyTmblr|||||||NRF24L01|XN297
-[JOYSWAY](Protocols_Details.md#JOYSWAY---84)||84|||||||||NRF24L01|XN297
+[JOYSWAY](Protocols_Details.md#JOYSWAY---84)||84|Std|RaceBird|||||||A7105/CC2500|
 [KAMTOM](Protocols_Details.md#KAMTOM---104)||104|||||||||NRF24L01|XN297
 [KF606](Protocols_Details.md#KF606---49)||49|KF606|MIG320|ZCZ50||||||NRF24L01|XN297
 [KN](Protocols_Details.md#KN---9)||9|WLTOYS|FEILUN|||||||NRF24L01|
@@ -362,9 +362,20 @@ H123D: FMODES -> -100%=Sport mode 1,0%=Sport mode 2,+100%=Acro
 
 ## JOYSWAY - *84*
 
+### Sub_protocol Std - *0*
+
 CH1|CH2|CH3|CH4
 ---|---|---|---
 CH1|CH2|CH3|CH4
+
+### Sub_protocol RaceBird - *1*
+Joysway E1 RaceBird Lite 8608 hydrofoil boat, stock 2.4 GHz "2CH" transmitter. Uses the CC2500. No bind needed, the boat follows the transmitter right after power-up.
+
+CH1|CH2
+---|---
+THROTTLE|STEERING
+
+THROTTLE: above center forward (25 steps), below center reverse (5 steps, like the stock transmitter; the boat does not reverse). STEERING: 50 steps each side.
 
 ## Kyosho - *73*
 

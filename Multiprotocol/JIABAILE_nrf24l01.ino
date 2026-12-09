@@ -18,6 +18,7 @@ Multiprotocol is distributed in the hope that it will be useful,
 
 //#define FORCE_JIABAILE_ORIGINAL_ID
 //#define FORCE_JIABAILE_GYRO_ORIGINAL_ID
+//#define FORCE_JIABAILE_LD18_ORIGINAL_ID
 
 #define JIABAILE_PAYLOAD_SIZE			8
 #define JIABAILE_RX_PAYLOAD_SIZE		7
@@ -25,6 +26,7 @@ Multiprotocol is distributed in the hope that it will be useful,
 #define JIABAILE_BIND_PACKET_PERIOD		12700
 #define JIABAILE_PACKET_PERIOD			2408
 #define JIABAILE_GYRO_PACKET_PERIOD		8205
+#define JIABAILE_LD18_PACKET_PERIOD		12300
 #define JIABAILE_BIND_COUNT				160		//2 sec
 #define JIABAILE_WRITE_TIME				1000
 
@@ -53,7 +55,7 @@ static uint8_t __attribute__((unused)) JIABAILE_channel(uint8_t num)
 
 static void __attribute__((unused)) JIABAILE_send_packet()
 {
-	if(!(sub_protocol == JIABAILE_GYRO && IS_BIND_IN_PROGRESS))
+	if(sub_protocol == JIABAILE_STD || IS_BIND_DONE)
 	{
 		hopping_frequency_no++;
 		if(hopping_frequency_no > 2)
@@ -92,7 +94,7 @@ static void __attribute__((unused)) JIABAILE_send_packet()
 			packet[7] += packet[i];
 	}
 	else
-	{//Gyro
+	{//Gyro and LD18
 		if(bind_counter)
 		{
 			bind_counter--;
@@ -111,8 +113,20 @@ static void __attribute__((unused)) JIABAILE_send_packet()
 			crc_pos = 6;
 			packet[7] = 0x55;
 		}
+		else if(sub_protocol == JIABAILE_LD18)
+		{//LD18
+			packet[0] = convert_channel_8b_limit_deadband(CH2,0x30,0x78,0xD4,20);	//Throttle: reverse 30, neutral 78, forward D4
+			packet[1] = convert_channel_8b(CH1);									//Steering 00..80..FF
+			packet[2] = GET_FLAG(CH5_SW, 0x01)										//Throttle rate high/low
+					  | GET_FLAG(CH7_SW, 0x10)										//Steering rate large/small
+					  | GET_FLAG(CH6_SW, 0x20);										//Headlights
+			packet[3] = convert_channel_8b(CH3);									//Gyro 00..FF
+			packet[4] = convert_channel_8b(CH4);									//Steering trim 00..80..FF
+			packet[5] = packet[6] = 0x00;
+			crc_pos = 7;
+		}
 		else
-		{
+		{//Gyro
 			packet[0] = convert_channel_16b_limit(CH2,0x60,0xA0);	//Throttle
 			packet[1] = convert_channel_16b_limit(CH1,0x40,0xC0);	//Steering
 			if(Channel_data[CH5] < CHANNEL_MIN_COMMAND)
@@ -168,7 +182,7 @@ static void __attribute__((unused)) JIABAILE_initialize_txid()
 		memcpy(hopping_frequency,(uint8_t *)"\x07\x27\x45",3);	//7,39,69
 	}
 	else
-	{//Gyro
+	{//Gyro and LD18
 		rx_tx_addr[0] += RX_num;
 		uint8_t val = (rx_tx_addr[0] & 0x0F) + 5;	//5..20
 		for(uint8_t i=0; i<3; i++)
@@ -182,6 +196,13 @@ static void __attribute__((unused)) JIABAILE_initialize_txid()
 			else
 			{
 				memcpy(rx_tx_addr,(uint8_t *)"\x0C\xF3\x59\xB3",4);
+				memcpy(hopping_frequency,(uint8_t *)"\x11\x1C\x36",3);	//17,28,54
+			}
+		#endif
+		#ifdef FORCE_JIABAILE_LD18_ORIGINAL_ID
+			if(sub_protocol == JIABAILE_LD18)
+			{
+				memcpy(rx_tx_addr,(uint8_t *)"\xDC\x23\x89\x6B",4);
 				memcpy(hopping_frequency,(uint8_t *)"\x11\x1C\x36",3);	//17,28,54
 			}
 		#endif
@@ -200,7 +221,7 @@ static void __attribute__((unused)) JIABAILE_RF_init()
 		XN297_SetRXAddr(rx_id, JIABAILE_RX_PAYLOAD_SIZE);
 	}
 	else
-	{//Gyro
+	{//Gyro and LD18
 		XN297_SetTXAddr((uint8_t*)"\x14\x41\x11\x13", 4);
 		XN297_RFChannel(0x29);	//41
 	}
@@ -326,6 +347,12 @@ void JIABAILE_init()
 		else
 			phase = JIABAILE_PREP_DATA;
 		packet_period = JIABAILE_PACKET_PERIOD;
+	}
+	else if(sub_protocol == JIABAILE_LD18)
+	{//LD18
+		phase = JIABAILE_DATA;
+		bind_counter = IS_BIND_IN_PROGRESS?JIABAILE_BIND_COUNT>>1:1;	//80 packets, 1 sec
+		packet_period = JIABAILE_LD18_PACKET_PERIOD;
 	}
 	else
 	{//Gyro

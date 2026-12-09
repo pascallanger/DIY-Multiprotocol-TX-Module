@@ -196,6 +196,7 @@ const char STR_SUBTYPE_KYOSHO3[] =    "\x03""ASF";
 	const char STR_SUBTYPE_FUTABA[] =     "\x05""SFHSS";
 #endif
 const char STR_SUBTYPE_JJRC345[] =    "\x08""JJRC345\0""SkyTmblr";
+const char STR_SUBTYPE_JOYSWAY[] =    "\x08""Std\0\0\0\0\0""RaceBird";
 const char STR_SUBTYPE_MOULDKG[] =    "\x05""A4444""D4444""A664\0";
 const char STR_SUBTYPE_KF606[] =      "\x06""KF606\0""MIG320""ZCZ50\0";
 const char STR_SUBTYPE_E129[] =       "\x04""E129""C186";
@@ -413,8 +414,8 @@ const mm_protocol_definition multi_protocols[] = {
 	#if defined(JJRC345_NRF24L01_INO)
 		{PROTO_JJRC345,    STR_JJRC345,   STR_SUBTYPE_JJRC345,   2, OPTION_NONE,    0, 0, SW_NRF,    JJRC345_init,    JJRC345_callback    },
 	#endif
-	#if defined(JOYSWAY_A7105_INO)
-		{PROTO_JOYSWAY,    STR_JOYSWAY,   NO_SUBTYPE,            0, OPTION_NONE,    0, 0, SW_A7105,  JOYSWAY_init,    JOYSWAY_callback    },
+	#if defined(JOYSWAY_A7105_INO) || defined(JOYSWAY_CC2500_INO)
+		{PROTO_JOYSWAY,    STR_JOYSWAY,   STR_SUBTYPE_JOYSWAY,   2, OPTION_NONE,    0, 0, SW_A7105,  JOYSWAY_init,    JOYSWAY_callback    },
 	#endif
 	#if defined(KAMTOM_NRF24L01_INO)
 		{PROTO_KAMTOM,     STR_KAMTOM,    NO_SUBTYPE,            0, OPTION_NONE,    0, 0, SW_NRF,    KAMTOM_init,     KAMTOM_callback     },

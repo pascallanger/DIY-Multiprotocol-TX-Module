@@ -220,6 +220,7 @@
 #define	HITEC_CC2500_INO
 #define	HOTT_CC2500_INO
 //#define	IKEAANSLUTA_CC2500_INO  // This is mostly a "for-fun" kind of a thing, not needed for most users
+#define	JOYSWAY_CC2500_INO		//JOYSWAY sub protocol RaceBird
 #define	SCANNER_CC2500_INO
 #define	SKYARTEC_CC2500_INO
 #define	REDPINE_CC2500_INO
@@ -764,7 +765,8 @@ const PPM_Parameters PPM_prot[14*NBR_BANKS]=	{
 		JJRC345
 		SKYTMBLR
 	PROTO_JOYSWAY
-		NONE
+		JOYSWAY_STD
+		JOYSWAY_RACEBIRD
 	PROTO_KAMTOM
 		NONE
 	PROTO_KF606

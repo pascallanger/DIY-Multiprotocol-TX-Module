@@ -13,6 +13,11 @@
  along with Multiprotocol.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#if defined(JOYSWAY_A7105_INO) || defined(JOYSWAY_CC2500_INO)
+
+// Sub protocols: Std (A7105, this file) and RaceBird (CC2500, Joysway_cc2500.ino).
+// The protocol entry selects the A7105 antenna, RACEBIRD_init() switches to the CC2500.
+
 #if defined(JOYSWAY_A7105_INO)
 
 #include "iface_a7105.h"
@@ -82,9 +87,20 @@ static void __attribute__((unused)) JOYSWAY_send_packet()
 	A7105_SetPower();
 	packet_count++;
 }
+#endif
+
+#if defined(JOYSWAY_CC2500_INO)
+	void RACEBIRD_init();
+	uint16_t RACEBIRD_callback();
+#endif
 
 uint16_t JOYSWAY_callback()
 {
+#if defined(JOYSWAY_CC2500_INO)
+	if(sub_protocol == JOYSWAY_RACEBIRD)
+		return RACEBIRD_callback();
+#endif
+#if defined(JOYSWAY_A7105_INO)
 	#ifdef MULTI_SYNC
 		telemetry_set_input_sync(6000);
 	#endif
@@ -93,11 +109,22 @@ uint16_t JOYSWAY_callback()
 	#endif
 
 	JOYSWAY_send_packet();
+#endif
 	return 6000;
 }
 
 void JOYSWAY_init()
 {
+	if(sub_protocol == JOYSWAY_RACEBIRD)
+	{
+	#if defined(JOYSWAY_CC2500_INO)
+		RACEBIRD_init();
+	#else
+		SUB_PROTO_INVALID;	// RaceBird needs the CC2500
+	#endif
+		return;
+	}
+#if defined(JOYSWAY_A7105_INO)
 	BIND_DONE;		// not a bind protocol
 
 	MProtocol_id &= 0x00FFFFFF;
@@ -111,5 +138,8 @@ void JOYSWAY_init()
 	A7105_Init();
 	
 	packet_count = 2;
+#else
+	SUB_PROTO_INVALID;	// Std needs the A7105
+#endif
 }
 #endif

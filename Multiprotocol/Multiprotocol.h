@@ -111,7 +111,7 @@ enum PROTOCOLS
 	PROTO_E010R5	= 81,	// =>CYRF6936
 	PROTO_LOLI		= 82,	// =>NRF24L01
 	PROTO_E129		= 83,	// =>CYRF6936
-	PROTO_JOYSWAY	= 84,	// =>A7105
+	PROTO_JOYSWAY	= 84,	// =>A7105 & CC2500
 	PROTO_E016H		= 85,	// =>NRF24L01
 	PROTO_CONFIG	= 86,	// Module config
 	PROTO_IKEAANSLUTA = 87, // =>CC2500
@@ -479,6 +479,11 @@ enum KYOSHO
 {
 	KYOSHO_FHSS	= 0,
 	KYOSHO_HYPE	= 1,
+};
+enum JOYSWAY
+{
+	JOYSWAY_STD		= 0,
+	JOYSWAY_RACEBIRD	= 1,
 };
 enum JJRC345
 {
@@ -1232,6 +1237,9 @@ Serial: 100000 Baud 8e2      _ xxxx xxxx p --
 			TFHSS		1
 			TFHSS_SR	2
 			TFHSS_AIR	3
+		sub_protocol==JOYSWAY
+			JOYSWAY_STD		0
+			JOYSWAY_RACEBIRD	1
 		sub_protocol==RLINK
 			RLINK_SURFACE	0
 			RLINK_AIR		1

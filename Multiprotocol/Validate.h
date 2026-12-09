@@ -288,6 +288,7 @@
 	#undef	CORONA_CC2500_INO
 	#undef	E016HV2_CC2500_INO
 	#undef	ESKY150V2_CC2500_INO
+	#undef	FEILUN_CC2500_INO
 	#undef	FRSKYD_CC2500_INO
 	#undef	FRSKYL_CC2500_INO
 	#undef	FRSKYV_CC2500_INO
@@ -382,12 +383,14 @@
 #if not defined(STM32_BOARD)
 	#undef SX1276_INSTALLED
 	#undef FRSKYA_CC2500_INO		//STM32 only: doesn't fit the atmega328p with the other CC2500 protocols
+	#undef FEILUN_CC2500_INO		//STM32 only: doesn't fit the atmega328p with the other CC2500 protocols
 #endif
 #if not defined(SX1276_INSTALLED) || defined MULTI_EU
 	#undef FRSKYR9_SX1276_INO
 #endif
 
 #ifdef MULTI_AIR
+	#undef	FEILUN_CC2500_INO
 	#undef	JOYSWAY_A7105_INO
 	#undef	LOSI_CYRF6936_INO		//Need DSM to be enabled
 	#undef	TRAXXAS_CYRF6936_INO

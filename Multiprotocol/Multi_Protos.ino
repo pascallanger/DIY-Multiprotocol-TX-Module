@@ -122,6 +122,7 @@ const char STR_KAMTOM[]     ="KAMTOM";
 const char STR_WL91X[]      ="WL91x";
 const char STR_WPL[]        ="WPL";
 const char STR_ARES[]        ="ARES";
+const char STR_FEILUN[]     ="Feilun";
 
 const char STR_SUBTYPE_FLYSKY[] =     "\x04""Std\0""V9x9""V6x6""V912""CX20";
 const char STR_SUBTYPE_HUBSAN[] =     "\x04""H107""H301""H501";
@@ -202,6 +203,7 @@ const char STR_SUBTYPE_E129[] =       "\x04""E129""C186";
 const char STR_SUBTYPE_FX[] =         "\x05""FX816""FX620""9630\0""Q560\0""QF012""BM26\0""A570\0";
 const char STR_SUBTYPE_SGF22[] =      "\x04""F22\0""F22S""J20\0""CX10""T28\0";
 const char STR_SUBTYPE_JIABAILE[] =   "\x04""Std\0""Gyro";
+const char STR_SUBTYPE_FEILUN[] =     "\x05""FT011";
 #define NO_SUBTYPE		nullptr
 
 #ifdef SEND_CPPM
@@ -317,6 +319,9 @@ const mm_protocol_definition multi_protocols[] = {
 	#endif
 	#if defined(ESKY150V2_CC2500_INO)
 		{PROTO_ESKY150V2,  STR_ESKY150V2, STR_SUBTYPE_ESKY150V2, 1, OPTION_RFTUNE,  0, 1, SW_CC2500, ESKY150V2_init,  ESKY150V2_callback  },
+	#endif
+	#if defined(FEILUN_CC2500_INO)
+		{PROTO_FEILUN,     STR_FEILUN,    STR_SUBTYPE_FEILUN,    1, OPTION_RFTUNE,  0, 0, SW_CC2500, FEILUN_init,     FEILUN_callback     },
 	#endif
 	#if defined(FLYSKY_A7105_INO)
 		{PROTO_FLYSKY,     STR_FLYSKY,    STR_SUBTYPE_FLYSKY,    5, OPTION_NONE,    0, 1, SW_A7105,  FLYSKY_init,     FLYSKY_callback     },

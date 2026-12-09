@@ -114,7 +114,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [HoTT](Protocols_Details.md#HoTT---57)||57|Sync|No_Sync|||||||CC2500|
 [Hubsan](Protocols_Details.md#HUBSAN---2)||2|H107|H301|H501||||||A7105|
 [J6Pro](Protocols_Details.md#J6Pro---22)||22|||||||||CYRF6936|
-[JIABAILE](Protocols_Details.md#JIABAILE---102)||102|Std|Gyro|||||||NRF24L01|XN297
+[JIABAILE](Protocols_Details.md#JIABAILE---102)||102|Std|Gyro|LD18||||||NRF24L01|XN297
 [JJRC345](Protocols_Details.md#JJRC345---71)||71|JJRC345|SkyTmblr|||||||NRF24L01|XN297
 [JOYSWAY](Protocols_Details.md#JOYSWAY---84)||84|||||||||NRF24L01|XN297
 [KAMTOM](Protocols_Details.md#KAMTOM---104)||104|||||||||NRF24L01|XN297
@@ -2255,6 +2255,21 @@ ST|TH|GYRO|ST_TRIM|SPEED|LIGHT|FLASH
  - SPEED: -100% High, 0% Mid, +100% Low
  - GYRO: -100% Off..+100% Max
  - ST_TRIM: momentary switch, -100% Trim left, 0% Idle, +100% Trim right. Configure the radio steering trim has buttons (ST- and ST+) and assign them to that channel. Don't forget to disable the steering trim in the driving modes.
+
+### Sub_protocol LD18 - *2*
+Models: LDR/C LD1804 1:18 drift car with gyro
+
+CH1|CH2|CH3|CH4|CH5|CH6|CH7
+---|---|---|---|---|---|---
+ST|TH|GYRO|ST_TRIM|T_RATE|LIGHT|T_TURN
+
+ - Same radio and bind as Gyro, different payload. Packet period 12.3ms, bind lasts 1 sec.
+ - TH: -100% full reverse, 0% neutral, +100% full forward (original transmitter range)
+ - GYRO: -100% Min..+100% Max (knob 00..100 on the original transmitter)
+ - ST_TRIM: value between -100% and +100% (knob L/R on the original transmitter)
+ - T_RATE: throttle rate high/low (button A of the original transmitter)
+ - LIGHT: flip the headlights (button C)
+ - T_TURN: steering rate large/small (button B)
 
 ## JJRC345 - *71*
 

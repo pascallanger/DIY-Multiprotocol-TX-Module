@@ -537,6 +537,7 @@ enum JIABAILE
 {
 	JIABAILE_STD	= 0,
 	JIABAILE_GYRO	= 1,
+	JIABAILE_LD18	= 2,
 };
 enum XK2
 {

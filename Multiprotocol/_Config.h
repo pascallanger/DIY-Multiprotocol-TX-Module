@@ -197,6 +197,7 @@
 #define	E01X_CYRF6936_INO
 #define	E129_CYRF6936_INO
 #define	J6PRO_CYRF6936_INO
+#define	JICHUANG_CYRF6936_INO
 #define	KYOSHO3_CYRF6936_INO
 #define	LOSI_CYRF6936_INO		//Need DSM to be enabled
 #define	MLINK_CYRF6936_INO
@@ -368,6 +369,7 @@
 #define WFLY2_HUB_TELEMETRY			// Use FrSkyD Hub format to send telemetry to TX
 #define LOLI_HUB_TELEMETRY			// Use FrSkyD Hub format to send telemetry to TX
 #define MT99XX_HUB_TELEMETRY		// Use FrSkyD Hub format to send telemetry to TX
+#define JICHUANG_HUB_TELEMETRY			// Use FrSkyD Hub format to send telemetry to TX
 //#define MLINK_HUB_TELEMETRY		// Use FrSkyD Hub format to send telemetry to TX
 #define MLINK_FW_TELEMETRY			// Forward received telemetry packet directly to TX to be decoded by erskyTX and OpenTX
 //#define HITEC_HUB_TELEMETRY		// Use FrSkyD Hub format to send basic telemetry to the radios which can decode it like er9x, erskyTX and OpenTX
@@ -760,6 +762,8 @@ const PPM_Parameters PPM_prot[14*NBR_BANKS]=	{
 	PROTO_JIABAILE
 		JIABAILE_STD
 		JIABAILE_GYRO
+	PROTO_JICHUANG
+		NONE
 	PROTO_JJRC345
 		JJRC345
 		SKYTMBLR

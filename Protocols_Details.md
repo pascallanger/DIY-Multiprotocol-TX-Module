@@ -115,6 +115,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [Hubsan](Protocols_Details.md#HUBSAN---2)||2|H107|H301|H501||||||A7105|
 [J6Pro](Protocols_Details.md#J6Pro---22)||22|||||||||CYRF6936|
 [JIABAILE](Protocols_Details.md#JIABAILE---102)||102|Std|Gyro|||||||NRF24L01|XN297
+[Jichuang](Protocols_Details.md#Jichuang---124)||124|X2201||||||||CYRF6936|
 [JJRC345](Protocols_Details.md#JJRC345---71)||71|JJRC345|SkyTmblr|||||||NRF24L01|XN297
 [JOYSWAY](Protocols_Details.md#JOYSWAY---84)||84|||||||||NRF24L01|XN297
 [KAMTOM](Protocols_Details.md#KAMTOM---104)||104|||||||||NRF24L01|XN297
@@ -693,6 +694,22 @@ Debug: you must know what you are doing!!! The new values are stored at power of
 CH1|CH2|CH3|CH4|CH5|CH6|CH7|CH8|CH9|CH10|CH11|CH12
 ---|---|---|---|---|---|---|---|---|----|----|----
 A|E|T|R|CH5|CH6|CH7|CH8|CH9|CH10|CH11|CH12
+
+## Jichuang - *124*
+Models: Jichuang Toys X2201 1:22 drift car, also sold as "Geeks X2201". A fairly new model with an aluminium body.
+
+Bind once per car: press bind, then switch the car on within ~10 s. The module learns the car's ID from its answer (needs the NRF24L01 of the 4-in-1) and stores it per receiver number, so each model can have its own car. The two RF channels follow from the car ID. After power on the car links by itself.
+
+CH1|CH2|CH3|CH4|CH5|CH6|CH7
+---|---|---|---|---|---|---
+TH|ST|GYRO||LGT|SPEED|HDLP
+
+GYRO: -100%=off..+100%=max. LGT and HDLP are button presses like on the original transmitter: a momentary button gives one press per push, a toggle switch one press per flip. SPEED: -100%=low, +100%=high.
+
+Telemetry: the NRF24L01 listens to the car's answers. RSSI, RQly and TQly show the link quality in % of the channel changes with an answer, TRSS is not used. Tmp1 and Tmp2 show the learned car ID bytes in decimal. If the car does not answer, the telemetry stops.
+
+### Sub_protocol X2201 - *0*
+Bluetooth LE Coded PHY (S=8) on non-BLE frequencies, sent by the CYRF6936 as pre-coded 1 Msym/s symbols. Bind on 2407 MHz, then two RF channels from the car ID.
 
 ## Kyosho3 - *98*
 

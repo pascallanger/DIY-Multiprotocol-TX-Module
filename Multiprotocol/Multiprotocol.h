@@ -139,6 +139,7 @@ enum PROTOCOLS
 	PROTO_MOFLY		= 109,	// =>CC2500 & NRF24L01
 	PROTO_FRSKYA	= 112,	// =>CC2500
 	
+	PROTO_JICHUANG	= 124,	// =>CYRF6936 & NRF24L01
 	PROTO_NANORF	= 126,	// =>NRF24L01
 	PROTO_TEST		= 127,	// =>CC2500
 };
@@ -909,7 +910,8 @@ enum {
 #define XK2_EEPROM_OFFSET		1271	// RX ID checksum, 1 byte per model, end is 1271+64=1335
 #define JIABAILE_EEPROM_OFFSET	1335	// RX ID, 3 bytes per model, end is 1335+64*3=1527
 #define TFHSS_EEPROM_OFFSET		1527	// RX ID, 4 bytes per model, end is 1527+64*4=1783
-//#define CONFIG_EEPROM_OFFSET 	1783	// Current configuration of the multimodule
+#define JICHUANG_EEPROM_OFFSET	1975	// Car ID, 2 bytes per model, end is 1975+64*2=2103 (1783..1974 kept free for HStar)
+//#define CONFIG_EEPROM_OFFSET 	2103	// Current configuration of the multimodule
 
 /* STM32 Flash Size */
 #ifndef DISABLE_FLASH_SIZE_CHECK

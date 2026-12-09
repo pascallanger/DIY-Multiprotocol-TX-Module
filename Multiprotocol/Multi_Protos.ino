@@ -122,6 +122,7 @@ const char STR_KAMTOM[]     ="KAMTOM";
 const char STR_WL91X[]      ="WL91x";
 const char STR_WPL[]        ="WPL";
 const char STR_ARES[]        ="ARES";
+const char STR_JICHUANG[]   ="Jichuang";
 
 const char STR_SUBTYPE_FLYSKY[] =     "\x04""Std\0""V9x9""V6x6""V912""CX20";
 const char STR_SUBTYPE_HUBSAN[] =     "\x04""H107""H301""H501";
@@ -202,6 +203,7 @@ const char STR_SUBTYPE_E129[] =       "\x04""E129""C186";
 const char STR_SUBTYPE_FX[] =         "\x05""FX816""FX620""9630\0""Q560\0""QF012""BM26\0""A570\0";
 const char STR_SUBTYPE_SGF22[] =      "\x04""F22\0""F22S""J20\0""CX10""T28\0";
 const char STR_SUBTYPE_JIABAILE[] =   "\x04""Std\0""Gyro";
+const char STR_SUBTYPE_JICHUANG[] =   "\x05""X2201";
 #define NO_SUBTYPE		nullptr
 
 #ifdef SEND_CPPM
@@ -409,6 +411,9 @@ const mm_protocol_definition multi_protocols[] = {
 	#endif
 	#if defined(JIABAILE_NRF24L01_INO)
 		{PROTO_JIABAILE,   STR_JIABAILE,  STR_SUBTYPE_JIABAILE,  2, OPTION_NONE,    0, 0, SW_NRF,    JIABAILE_init,   JIABAILE_callback   },
+	#endif
+	#if defined(JICHUANG_CYRF6936_INO)
+		{PROTO_JICHUANG,   STR_JICHUANG,  STR_SUBTYPE_JICHUANG,  1, OPTION_NONE,    0, 0, SW_CYRF,   JICHUANG_init,   JICHUANG_callback   },
 	#endif
 	#if defined(JJRC345_NRF24L01_INO)
 		{PROTO_JJRC345,    STR_JJRC345,   STR_SUBTYPE_JJRC345,   2, OPTION_NONE,    0, 0, SW_NRF,    JJRC345_init,    JJRC345_callback    },

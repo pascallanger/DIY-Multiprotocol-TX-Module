@@ -145,7 +145,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [Redpine](Protocols_Details.md#Redpine---50)||50|FAST|SLOW|||||||NRF24L01|XN297
 [Scanner](Protocols_Details.md#Scanner---54)||54|||||||||CC2500|
 [Scorpio](Protocols_Details.md#Scorpio---94)||94|||||||||CYRF6936|
-[SGF22](Protocols_Details.md#SGF22---97)||97|F22|F22S|J20|CX10|T28||||NRF24L01|XN297
+[SGF22](Protocols_Details.md#SGF22---97)||97|F22|F22S|J20|CX10|T28|F35|||NRF24L01|XN297
 [Shenqi](Protocols_Details.md#Shenqi---19)||19|Shenqi||||||||NRF24L01|LT8900
 [Shenqi2](Protocols_Details.md#Shenqi2---105)||105|Shenqi2||||||||NRF24L01|XN297
 [Skyartec](Protocols_Details.md#Skyartec---68)||68|||||||||CC2500|CC2500
@@ -2514,6 +2514,23 @@ Mode: -100% = Gyro off, 0% = Stabilized, 100% = Optimized
 Notes:
  - CH6/CH9/CH13 (STUNT, RTH, RTH Set) are NOT required to be bound, or used to fly the plane.
  - CH9 (RTH) WILL function without CH13 (RTH Set) bound/used.
+
+### Sub_protocol F35
+Model: SAYZON F-35
+
+**Not autobind**: power the plane and use the radio Bind function, binding ends when the plane answers. The ID depends on RX num. A bound plane reconnects after a power cycle without binding again.
+
+CH1|CH2|CH3|CH4|CH5|CH6
+---|---|---|---|---|---
+A|E|T|R|MODE|AUX
+
+Mode: 3 positions -100%, 0%, 100% matching the X-PILOT switch of the original transmitter
+
+AUX: function button of the original transmitter
+
+Telemetry: A1 = low battery warning, raw value 255 = OK, 0 = low. A2 = relative battery level reported by the plane, raw value 0..255. These are raw values, the radio displays them through its own A1/A2 scaling, they are not voltages.
+
+**RSSI is a fixed value of 100 and does not reflect the link: do not use it for range or signal strength alarms.**
 
 ## Shenqi - *19*
 Autobind protocol

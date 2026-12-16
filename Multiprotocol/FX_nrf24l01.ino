@@ -47,10 +47,15 @@ Multiprotocol is distributed in the hope that it will be useful,
 
 #define FX_A570_PACKET_PERIOD		10270
 
+#define FX8820_BIND_CHANNEL			77
+#define FX8820_BIND_PACKET_PERIOD	3285
+#define FX8820_PACKET_PERIOD		1600	// 1600us * 3 channels = 4800us per channel (matches 4792us OEM dump)
+
 //#define FORCE_FX620_ID
 //#define FORCE_FX9630_ID
 //#define FORCE_QIDI_ID
 //#define FORCE_FX_A570_ID
+//#define FORCE_FX8820_ID
 
 enum 
 {
@@ -119,6 +124,50 @@ static void __attribute__((unused)) FX_send_packet()
 					| GET_FLAG(CH8_SW, 0x08)  // LED color change
 					| GET_FLAG(CH9_SW, 0x10); // LED off
 	}
+	else if (sub_protocol == FX8820)
+	{
+		static uint8_t	prev_ch5 = 0;
+		static uint8_t	prev_ch6 = 0;
+		static int8_t	prev_trim_e = 0;
+		static uint8_t	stunt_toggle = 1;	// Starts at 1 so first press sends 0x51, second sends 0x50
+		static uint8_t	btn_timer = 0;
+		static uint8_t	btn_flag = 0;
+
+		packet[0] = convert_channel_8b(THROTTLE);			// (00......FF)
+		packet[1] = 0x80; 									// Rudder unused
+		packet[2] = 0xFF - convert_channel_8b(AILERON);		// (FF..80..00)
+		packet[3] = 0xFF - convert_channel_8b(ELEVATOR);	// (FF..80..00)
+
+		// CH5 (LEDs): -100% = LEDs ON (0x10), +100% = LEDs OFF (0x11)
+		uint8_t ch5 = CH5_SW ? 1 : 0;
+		if (ch5 != prev_ch5)
+		{
+			prev_ch5 = ch5;
+			btn_flag = ch5 ? 0x11 : 0x10;
+			btn_timer = 150;
+		}
+
+		// CH6 (Stunt/Loop): alternates 0x51 and 0x50 on each press
+		val = CH6_SW ? 1 : 0;
+		if (val && !prev_ch6)
+		{
+			btn_flag = 0x50 | stunt_toggle;
+			stunt_toggle ^= 0x01;
+			btn_timer = 150;
+		}
+		prev_ch6 = val;
+
+		// CH9 (TrimE): maps -> +31..-31 (0xDF at -100%, 0xC0 at 0%, 0xA1 at +100%)
+		int8_t trim_e = 31 - (int8_t)convert_channel_16b_limit(CH9, 0, 63);
+		if (trim_e != prev_trim_e)
+		{
+			prev_trim_e = trim_e;
+			btn_flag = 0xC0 + trim_e;
+			btn_timer = 150;
+		}
+
+		packet[4] = btn_timer ? (btn_timer--, btn_flag) : 0x00;
+	}
 	else
 	{ // FX9630 & FX_Q560 & FX_QF012 & FX_BM26
 		packet[0] = convert_channel_8b(THROTTLE);
@@ -182,6 +231,11 @@ static void __attribute__((unused)) FX_send_packet()
 			packet[5] = 0xAB;	// Is it based on ID??
 		}
 	}
+	else if(sub_protocol == FX8820)
+	{
+		if(IS_BIND_IN_PROGRESS)
+			memcpy(packet, rx_tx_addr, 5);
+	}
 	else // FX9630 & FX_Q560 & FX_QF012 & FX_BM26 & FX_A570 
 	{
 		if(IS_BIND_IN_PROGRESS)
@@ -195,14 +249,24 @@ static void __attribute__((unused)) FX_send_packet()
 
 	//Check
 	uint8_t last_packet_idx = packet_length-1;
-	if (sub_protocol >= FX9630 && IS_BIND_IN_PROGRESS)
-		last_packet_idx--;
-	val=0;
-	for(uint8_t i=0;i<last_packet_idx;i++)
-		val+=packet[i];
-	if (sub_protocol >= FX9630)
-		val = val ^ 0xFF;
-	packet[last_packet_idx]=val;
+	if (sub_protocol == FX8820)
+	{
+		if (IS_BIND_IN_PROGRESS)
+			packet[5] = packet[0] ^ packet[1] ^ packet[2] ^ packet[3];
+		else
+			packet[5] = packet[0] ^ packet[1] ^ packet[2] ^ packet[3] ^ packet[4];
+	}
+	else
+	{
+		if (sub_protocol >= FX9630 && IS_BIND_IN_PROGRESS)
+			last_packet_idx--;
+		val=0;
+		for(uint8_t i=0;i<last_packet_idx;i++)
+			val+=packet[i];
+		if (sub_protocol >= FX9630)
+			val = val ^ 0xFF;
+		packet[last_packet_idx]=val;
+	}
 
 	if ( IS_BIND_IN_PROGRESS && sub_protocol == FX_BM26 ) packet[7] = packet[6];
 	
@@ -249,6 +313,13 @@ static void __attribute__((unused)) FX_RF_init()
 		XN297_RFChannel(FX9630_BIND_CHANNEL);
 		packet_period = FX_A570_PACKET_PERIOD;
 	}
+	else if(sub_protocol == FX8820)
+	{
+		XN297_SetTXAddr((uint8_t *)"\x6A\xA3\x45\x71\x92", 5);
+		XN297_RFChannel(FX8820_BIND_CHANNEL);
+		packet_period = FX8820_BIND_PACKET_PERIOD;
+		packet_length = FX816_PAYLOAD_SIZE;	// 6 bytes
+	}
 	else // FX9630 & FX_Q560 & FX_QF012
 	{
 		XN297_SetTXAddr((uint8_t *)"\x56\x78\x90\x12", 4);
@@ -279,6 +350,18 @@ static void __attribute__((unused)) FX_initialize_txid()
 		#endif
 		for(uint8_t i=1;i<FX_NUM_CHANNELS;i++)
 			hopping_frequency[i] = i*10 + hopping_frequency[0];
+	}
+	else if(sub_protocol == FX8820)
+	{	// rx_tx_addr[0..3] already holds MPM's unique global ID + RX_num
+		rx_tx_addr[4] = 0x56;	// Fixed FX8820 model signature byte
+		uint8_t base_ch = 49 + ((rx_tx_addr[0] ^ rx_tx_addr[1] ^ rx_tx_addr[2] ^ rx_tx_addr[3]) & 0x0F);
+		hopping_frequency[0] = base_ch;
+		hopping_frequency[1] = base_ch + 5;
+		hopping_frequency[2] = base_ch + 12;
+		#ifdef FORCE_FX8820_ID
+			memcpy(rx_tx_addr, (uint8_t *)"\x5E\x1C\x12\x12\x56", 5);
+			memcpy(hopping_frequency, "\x33\x38\x3F", FX9630_NUM_CHANNELS);		//Original dump =>51=0x33,56=0x38,63=0x3F
+		#endif
 	}
 	else // FX9630 & FX_Q560 & FX_QF012 & FX_BM26 & FX_A570
 	{
@@ -331,6 +414,11 @@ uint16_t FX_callback()
 							XN297_SetTXAddr(rx_tx_addr, 3);
 							packet_period = FX620_PACKET_PERIOD;
 						}
+						else if(sub_protocol == FX8820)
+						{
+							XN297_SetTXAddr(rx_tx_addr, 5);
+							packet_period = FX8820_PACKET_PERIOD;
+						}
 						else if(sub_protocol >= FX9630)
 						{ // FX9630 & FX_Q560 & FX_QF012
 							XN297_SetTXAddr(rx_tx_addr, 4);
@@ -341,7 +429,7 @@ uint16_t FX_callback()
 					}
 				FX_send_packet();
 	#ifdef FX_HUB_TELEMETRY
-				if (sub_protocol == FX816 || sub_protocol == FX620 || sub_protocol == FX_A570)
+				if (sub_protocol == FX816 || sub_protocol == FX620 || sub_protocol == FX_A570 || sub_protocol == FX8820)
 					break;
 				if(rx)
 				{

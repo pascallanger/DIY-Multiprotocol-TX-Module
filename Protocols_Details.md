@@ -88,6 +88,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [ESky](Protocols_Details.md#ESKY---16)||16|ESky|ET4|||||||NRF24L01|
 [ESky150](Protocols_Details.md#ESKY150---35)||35|||||||||NRF24L01|
 [ESky150V2](Protocols_Details.md#ESKY150V2---69)||69|||||||||CC2500|NRF51822
+[Feilun](Protocols_Details.md#FEILUN---123)||123|FT011||||||||CC2500|
 [Flysky](Protocols_Details.md#FLYSKY---1)||1|Flysky|V9x9|V6x6|V912|CX20||||A7105|
 [Flysky AFHDS2A](Protocols_Details.md#FLYSKY-AFHDS2A---28)||28|PWM_IBUS|PPM_IBUS|PWM_SBUS|PPM_SBUS|Gyro_Off|Gyro_On|Gyro_On_Rev||A7105|
 [Flysky AFHDS2A RX](Protocols_Details.md#FLYSKY-AFHDS2A-RX---56)||56|Multi|CPPM|||||||A7105|
@@ -847,6 +848,21 @@ CH1|CH2|CH3|CH4|CH5 |CH6 |CH7 |CH8 |CH9 |CH10|CH11|CH12|CH13|CH14|CH15|CH16
 A|E|T|R|CH5 |CH6 |CH7 |CH8 |CH9 |CH10|CH11|CH12|CH13|CH14|CH15|CH16
 
 RATE for the F150 V2 is assigned to channel 5: -100%=low, 100%=high
+
+## FEILUN - *123*
+
+### Sub_protocol FT011 - *0*
+Model: Feilun FT011 brushless racing boat with its stock 2.4 GHz pistol transmitter (board FT012).
+
+The stock transmitter has no bind procedure: the boat reads the hopping sequence from each packet.
+
+Option for this protocol corresponds to fine frequency tuning.
+
+CH1|CH2
+---|---
+THROTTLE|STEERING
+
+THROTTLE: center is neutral, above forward, below reverse (reverse at full speed turns a capsized boat over). STEERING: +100% is right.
 
 ## FRSKYV - *25*
 Models: FrSky receivers V8R4, V8R7 and V8FR.

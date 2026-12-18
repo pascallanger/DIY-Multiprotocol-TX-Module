@@ -2520,6 +2520,8 @@ Model: SAYZON F-35
 
 **Not autobind**: power the plane and use the radio Bind function, binding ends when the plane answers. The ID depends on RX num. A bound plane reconnects after a power cycle without binding again.
 
+Hopping: the RF channel row and the order of its 4 channels both depend on the 8-bit sum of the 3 ID bytes (row = sum % 5, order = sum & 3). This matches the two captured original transmitters (IDs 08 00 92 and 08 00 B1); for other IDs it follows the behaviour measured on the plane's receiver.
+
 CH1|CH2|CH3|CH4|CH5|CH6
 ---|---|---|---|---|---
 A|E|T|R|MODE|AUX

@@ -524,6 +524,7 @@ enum FX
 	FX_QF012		= 4,
 	FX_BM26			= 5,
 	FX_A570			= 6,
+	FX8820			= 7,
 };
 enum SGF22
 {
@@ -996,7 +997,7 @@ Serial: 100000 Baud 8e2      _ xxxx xxxx p --
 				FRSKY_RX	55
 				AFHDS2A_RX	56
 				HOTT		57
-				FX		58
+				FX			58
 				BAYANG_RX	59
 				PELIKAN		60
 				XK			62

@@ -101,7 +101,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [FrskyX2](Protocols_Details.md#FRSKYX2---64)||64|CH_16|CH_8|EU_16|EU_8|Cloned|Cloned_8|||CC2500|
 [Frsky_RX](Protocols_Details.md#FRSKY_RX---55)||55|Multi|CloneTX|EraseTX|CPPM|||||CC2500|
 [Futaba](Protocols_Details.md#Futaba---21)||21|SFHSS|TFHSS|TFH-SR|TF-Air|||||CC2500|
-[FX](Protocols_Details.md#FX---58)||58|FX816|FX620|9630|Q560|QF012|BM26|A570||NRF24L01|
+[FX](Protocols_Details.md#FX---58)||58|FX816|FX620|9630|Q560|QF012|BM26|A570|FX8820|NRF24L01|
 [FY326](Protocols_Details.md#FY326---20)||20|FY326|FY319|||||||NRF24L01|
 [GD00X](Protocols_Details.md#GD00X---47)||47|GD_V1*|GD_V2*|||||||NRF24L01|XN297L
 [GW008](Protocols_Details.md#GW008---32)||32|||||||||NRF24L01|XN297
@@ -2088,6 +2088,21 @@ A|E|T|R|STOP|MODE|Rate|Color|LED-Off|TrimR|TrimA|TrimE
  - (trim switches disabled in FM tab, added to trim channels 10,11,12 in mixes tab)
 
 Calibration: Same as original TX, model on level surface, TX bound, sticks lower left corners, LED's flashing
+
+### Sub_protocol FX8820 - *7*
+Model: FX8820 SU-35
+
+Autobind protocol. Receiver numbers (0-63) available for model match, MPM global ID used for unique module identifier.
+
+CH1|CH2|CH3|CH4|CH5|CH6|CH7|CH8|CH9
+---|---|---|---|---|---|---|---|---
+A|E|T|-|LED|Stunt|-|-|TrimE
+
+ - LED: -100%=ON, +100%=OFF
+ - Stunt: Momentary switch -100%->+100%, triggers automatic loop when throttle is above idle
+ - TrimE: Elevator -100%=max climb, 0%=Center, +100%=max drop (model resets to center on power cycle; if tied to radio Trim; must re-center after flight)
+
+Calibration: NOT Documented, model on level surface, TX bound, before THR is raised, RH stick max down-right, hold until LED's stop flashing (Mode 2 TX)
 
 ## FY326 - *20*
 

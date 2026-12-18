@@ -536,6 +536,7 @@ static uint16_t XN297Dump_callback()
 									time_rf[next]=-1;
 									debugln("%d: %5luus",hopping_frequency[next],time);
 									i=0;
+									continue;
 								}
 								i++;
 							}

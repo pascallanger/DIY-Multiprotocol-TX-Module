@@ -514,6 +514,7 @@ static uint16_t XN297Dump_callback()
 					{	// Scan frequencies
 						hopping_frequency_no++;
 						scan_counter=0;
+						packet_count=0;
 						if(hopping_frequency_no>=rf_ch_num)
 						{
 							uint8_t next=0;
@@ -535,6 +536,7 @@ static uint16_t XN297Dump_callback()
 									time_rf[next]=-1;
 									debugln("%d: %5luus",hopping_frequency[next],time);
 									i=0;
+									continue;
 								}
 								i++;
 							}

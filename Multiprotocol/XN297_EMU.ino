@@ -434,11 +434,13 @@ static uint8_t __attribute__((unused)) XN297_ReadEnhancedPayload(uint8_t* msg, u
 	pcf_size = XN297_unscramble_crc(buffer[0]) >> 1;
 	if(pcf_size>32)
 		return 255;								// Error
-	for(uint8_t i=0; i< pcf_size; i++)
+	for(uint8_t i=0; i< pcf_size && i<len; i++)
 	{	// payload is shifted by 2 bits: unscramble with bits 29..22 of the next scramble bits
 		msg[i] = bit_reverse(((buffer[i+1] << 2) | (buffer[i+2] >> 6)) ^ (xn297_lfsr >> 22));
 		XN297_unscramble_crc(buffer[i+1]);
 	}
+	if(pcf_size>len)
+		return 255;								// Longer than requested: rest of payload and CRC not received
 	crc16_update( (buffer[pcf_size+1] ^ (xn297_lfsr >> 24)) & 0xc0, 2);
 
 	if (!xn297_crc)
@@ -447,8 +449,8 @@ static uint8_t __attribute__((unused)) XN297_ReadEnhancedPayload(uint8_t* msg, u
 	crc = ~crc ^ (xn297_lfsr >> 14);
 	uint16_t crcxored=(buffer[pcf_size+1]<<10)|(buffer[pcf_size+2]<<2)|(buffer[pcf_size+3]>>6) ;
 	if( crc == crcxored)
-		return pcf_size;					// CRC  OK
-	return 255;								// CRC NOK
+		return pcf_size;						// CRC  OK
+	return 255;									// CRC NOK
 }
  
 static bool __attribute__((unused)) XN297_IsPacketSent()

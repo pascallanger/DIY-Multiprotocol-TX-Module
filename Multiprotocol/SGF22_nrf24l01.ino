@@ -146,27 +146,21 @@ static void __attribute__((unused)) SGF22_send_packet()
 
 static void __attribute__((unused)) SGF22_initialize_txid()
 {
-	uint16_t val = ( rx_tx_addr[2] << 8 ) | rx_tx_addr[3];
-	if ( rx_tx_addr[2] > ( 0xFF - rx_tx_addr[3]) )
-		val--;
-	val %= 5;
-
-	const uint8_t hop[5][4] =
+	static const uint8_t hop[5][4] =
 	{ { 0x0C, 0x2A, 0x1B, 0x39 },
 	  { 0x0F, 0x2D, 0x1E, 0x3D },
 	  { 0x12, 0x31, 0x21, 0x41 },
 	  { 0x15, 0x34, 0x24, 0x44 },
 	  { 0x18, 0x37, 0x27, 0x47 } };
-	memcpy(hopping_frequency, &hop[val], SGF22_RF_NUM_CHANNELS);
+	static const uint8_t order[4][4] =
+	{ { 0, 1, 2, 3 },
+	  { 0, 3, 1, 2 },
+	  { 0, 2, 1, 3 },
+	  { 0, 3, 2, 1 } };
+	uint8_t sum = rx_tx_addr[2] + rx_tx_addr[3];
+	for(uint8_t i = 0; i < SGF22_RF_NUM_CHANNELS; ++i)
+		hopping_frequency[i] = hop[sum % 5][order[sum & 3][i]];
 
-	/*//Same code size...
-	hopping_frequency[0] = 0x0C + 3 * val;
-	hopping_frequency[1] = hopping_frequency[0] + 0x1E;
-	if(val > 1) hopping_frequency[1]++;
-	hopping_frequency[2] = hopping_frequency[0] + 0x0F;
-	hopping_frequency[3] = hopping_frequency[1] + 0x0F;
-	if(val    ) hopping_frequency[3]++;*/
-	
 	#ifdef FORCE_SGF22_ORIGINAL_ID
 		rx_tx_addr[2] = 0x1F;	// TX2:27 TX3:2B
 		rx_tx_addr[3] = 0x61;	// TX2:51 TX3:0C

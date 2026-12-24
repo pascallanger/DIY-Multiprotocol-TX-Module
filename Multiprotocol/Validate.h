@@ -307,6 +307,7 @@
 		#undef	SCANNER_CC2500_INO
 	#endif
 	#undef	FUTABA_CC2500_INO
+	#undef	JOYSWAY_CC2500_INO
 	#undef	SKYARTEC_CC2500_INO
 #endif
 
@@ -382,6 +383,7 @@
 #if not defined(STM32_BOARD)
 	#undef SX1276_INSTALLED
 	#undef FRSKYA_CC2500_INO		//STM32 only: doesn't fit the atmega328p with the other CC2500 protocols
+	#undef JOYSWAY_CC2500_INO		//STM32 only: doesn't fit the atmega328p with the other CC2500 protocols
 #endif
 #if not defined(SX1276_INSTALLED) || defined MULTI_EU
 	#undef FRSKYR9_SX1276_INO
@@ -389,6 +391,7 @@
 
 #ifdef MULTI_AIR
 	#undef	JOYSWAY_A7105_INO
+	#undef	JOYSWAY_CC2500_INO
 	#undef	LOSI_CYRF6936_INO		//Need DSM to be enabled
 	#undef	TRAXXAS_CYRF6936_INO
 	#undef	EAZYRC_NRF24L01_INO

@@ -78,7 +78,7 @@ Frank is maintaining these awesome tools, check out his [repository](https://git
 
 ## Spektrum VTX
 
-Sets the video transmitter of a model bound with the [DSM protocol](https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/blob/master/Protocols_Details.md#dsm---6) through its flight controller (Betaflight: Spektrum VTX control), as the VTX menu of Spektrum radios: band, channel, power and mode (race or pit), then SEND. The module sends the settings 4 times, 264 ms apart. When the flight controller and receiver send the VTX telemetry, the VTX's own settings show as its status and the menu starts from them.
+Allows controlling Spektrum brand analog video transmitters natively, such as the SPMVT1000 VTX as used in the Blade Scimitar drones and Opterra FPV plane. It also allows controlling IRC Tramp / Smart Audio Video / MCP transmitters when using a Spektrum receiver attached to a Betaflight flight controller.  Band, Channel, Power and Mode (race or pit) can be controlled through the associated `DSM VTX` lua script. The values of Band, Channel, Power and Mode are predefined and are NOT configurable. The module sends the settings 4 times, 264ms apart.   When the flight controller and receiver send the VTX telemetry, the VTX's own settings show as its status and the menu starts from them. Models must be bound using the [DSM protocol](https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/blob/master/Protocols_Details.md#dsm---6)
 
 Needs a Multi firmware with DSM_VTX (on by default) and EdgeTX 2.10 or above. Located on the radio SD card under \SCRIPTS\TOOLS.
 

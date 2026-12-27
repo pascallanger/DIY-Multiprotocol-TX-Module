@@ -1,4 +1,4 @@
-local toolName = "TNS|Spektrum VTX|TNE"
+local toolName = "TNS|DSM VTX|TNE"
 
 -- Spektrum VTX control on a MULTI-Module (DSM): sets a video transmitter's
 -- band, channel, power and pit mode through the flight controller (Betaflight:

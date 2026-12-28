@@ -66,7 +66,9 @@ static void __attribute__((unused)) YUXIANG_send_packet()
 	}
 
 	packet[0] = GET_FLAG(!bind_phase, 0x80)		// Bind packet
+	#ifdef TELEMETRY
 			| GET_FLAG(telemetry_lost, 0x20)	// No telem
+	#endif
 			| GET_FLAG(!CH5_SW, 0x10)			// Lock
 			| GET_FLAG(CH6_SW, 0x08)			// High
 			| GET_FLAG(CH11_SW, 0x01);			// Screw pitch -> temporary
@@ -201,7 +203,9 @@ uint16_t YUXIANG_callback()
 						}
 						telemetry_link = 1;
 	#endif
+	#ifdef TELEMETRY
 						telemetry_lost = 0;
+	#endif
 						packet_count = 0;
 						bind_counter = 0;	// Stop bind
 						BIND_DONE;

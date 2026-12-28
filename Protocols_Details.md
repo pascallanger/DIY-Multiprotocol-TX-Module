@@ -105,7 +105,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [FY326](Protocols_Details.md#FY326---20)||20|FY326|FY319|||||||NRF24L01|
 [GD00X](Protocols_Details.md#GD00X---47)||47|GD_V1*|GD_V2*|||||||NRF24L01|XN297L
 [GW008](Protocols_Details.md#GW008---32)||32|||||||||NRF24L01|XN297
-[H36](Protocols_Details.md#H36---103)||H36|||||||||NRF24L01|XN297
+[H36](Protocols_Details.md#H36---103)||103|Std|Aur|||||||NRF24L01|XN297
 [H8_3D](Protocols_Details.md#H8_3D---36)||36|H8_3D|H20H|H20Mini|H30Mini|||||NRF24L01|XN297
 [Height](Protocols_Details.md#HEIGHT---53)||53|5ch|8ch|||||||A7105|
 [Hisky](Protocols_Details.md#HISKY---4)||4|Hisky|HK310|||||||NRF24L01|
@@ -2152,11 +2152,19 @@ A|E|T|R|FLIP
 ## H36 - *103*
 Autobind protocol
 
+### Sub_protocol H36_STD - *0*
 Model: JJRC H36 (JR-NH010R9 board)
 
 CH1|CH2|CH3|CH4|CH5|CH6|CH7
 ---|---|---|---|---|---|---
 A|E|T|R|FLIP|HEADLESS|RTH
+
+### Sub_protocol H36_AURORA - *1*
+Model: AURORA BALL
+
+CH1|CH2|CH3|CH4|CH5|CH6|CH7
+---|---|---|---|---|---|---
+A|E|T|R|TORNADO|ORBIT|EMERGENCY
 
 ## H8_3D - *36*
 Autobind protocol

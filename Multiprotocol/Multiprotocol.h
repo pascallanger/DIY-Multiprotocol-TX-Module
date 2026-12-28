@@ -19,7 +19,7 @@
 #define VERSION_MAJOR		1
 #define VERSION_MINOR		3
 #define VERSION_REVISION	4
-#define VERSION_PATCH_LEVEL	77
+#define VERSION_PATCH_LEVEL	80
 
 #define MODE_SERIAL 0
 
@@ -544,6 +544,11 @@ enum XK2
 {
 	XK2_X4	= 0,
 	XK2_P10	= 1,
+};
+enum H36
+{
+	H36_STD		= 0,
+	H36_AURORA	= 1,
 };
 
 #define NONE 		0

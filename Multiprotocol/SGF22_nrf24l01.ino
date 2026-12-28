@@ -150,7 +150,7 @@ static void __attribute__((unused)) F35_build_control_packet()
 static void __attribute__((unused)) F35_send_control()
 {
 	if(!(packet_count & 1))
-		XN297_RFChannel(hopping_frequency[(packet_count >> 1) & 3]);
+		XN297_Hopping((packet_count >> 1) & 3);
 	F35_build_control_packet();
 	XN297_SetPower();
 	XN297_SetTxRxMode(TX_EN);
@@ -306,33 +306,26 @@ static void __attribute__((unused)) SGF22_send_packet()
 	#endif
 }
 
-static void __attribute__((unused)) SGF22_set_hops(uint8_t high, uint8_t low)
+static void __attribute__((unused)) SGF22_set_hops(uint8_t sum)
 {
-	// Row = (uint8_t)(high+low) % 5, the sum wrapping at 8 bits. Same result as the original
-	// ((high<<8)|low) % 5 with its carry correction, since 256 = 1 mod 5
-	uint8_t val = uint8_t(high + low) % 5;
-
 	static const uint8_t hop[5][4] =
 	{ { 0x0C, 0x2A, 0x1B, 0x39 },
 	  { 0x0F, 0x2D, 0x1E, 0x3D },
 	  { 0x12, 0x31, 0x21, 0x41 },
 	  { 0x15, 0x34, 0x24, 0x44 },
 	  { 0x18, 0x37, 0x27, 0x47 } };
-	memcpy(hopping_frequency, &hop[val], SGF22_RF_NUM_CHANNELS);
-
-	/*//Same code size...
-	hopping_frequency[0] = 0x0C + 3 * val;
-	hopping_frequency[1] = hopping_frequency[0] + 0x1E;
-	if(val > 1) hopping_frequency[1]++;
-	hopping_frequency[2] = hopping_frequency[0] + 0x0F;
-	hopping_frequency[3] = hopping_frequency[1] + 0x0F;
-	if(val    ) hopping_frequency[3]++;*/
-	
+	static const uint8_t order[4][4] =
+	{ { 0, 1, 2, 3 },
+	  { 0, 3, 1, 2 },
+	  { 0, 2, 1, 3 },
+	  { 0, 3, 2, 1 } };
+	for(uint8_t i = 0; i < SGF22_RF_NUM_CHANNELS; ++i)
+		hopping_frequency[i] = hop[sum % 5][order[sum & 3][i]];
 }
 
 static void __attribute__((unused)) SGF22_initialize_txid()
 {
-	SGF22_set_hops(rx_tx_addr[2], rx_tx_addr[3]);
+	SGF22_set_hops(rx_tx_addr[2] + rx_tx_addr[3]);
 	#ifdef FORCE_SGF22_ORIGINAL_ID
 		rx_tx_addr[2] = 0x1F;	// TX2:27 TX3:2B
 		rx_tx_addr[3] = 0x61;	// TX2:51 TX3:0C
@@ -375,21 +368,6 @@ static void __attribute__((unused)) SGF22_RF_init()
 	XN297_RFChannel(bind_chan[sub_protocol]);	// Set bind channel
 }
 
-static void __attribute__((unused)) F35_set_hops()
-{
-	// Hop row and channel order from the 8-bit sum of the three identity bytes sent in the
-	// bind packet and flight address (rx_tx_addr[1..3]): row = sum % 5, order = sum & 3.
-	// Orders are positions in the SGF22 hop table row, e.g. row 4 = 24,55,39,71:
-	// 0: table order 24,55,39,71 | 1: descending 24,71,55,39 | 2: ascending 24,39,55,71 | 3: table reversed 24,71,39,55
-	static const uint8_t order[4][4] = { { 0, 1, 2, 3 }, { 0, 3, 1, 2 }, { 0, 2, 1, 3 }, { 0, 3, 2, 1 } };
-	const uint8_t sum = rx_tx_addr[1] + rx_tx_addr[2] + rx_tx_addr[3];
-	SGF22_set_hops(sum, 0);
-	uint8_t row[SGF22_RF_NUM_CHANNELS];
-	memcpy(row, hopping_frequency, SGF22_RF_NUM_CHANNELS);
-	for(uint8_t i = 0; i < SGF22_RF_NUM_CHANNELS; ++i)
-		hopping_frequency[i] = row[order[sum & 3][i]];
-}
-
 static void __attribute__((unused)) F35_initialize_identity()
 {
 	rx_tx_addr[0] = 0x55;
@@ -400,7 +378,7 @@ static void __attribute__((unused)) F35_initialize_identity()
 	for(uint8_t i = 0; i < 4; ++i)
 		crc8_update(rx_tx_addr[i]);
 	rx_tx_addr[4] = crc8;
-	F35_set_hops();
+	SGF22_set_hops(rx_tx_addr[1] + rx_tx_addr[2] + rx_tx_addr[3]);
 }
 
 static void __attribute__((unused)) F35_init()

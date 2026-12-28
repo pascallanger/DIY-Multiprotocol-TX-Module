@@ -202,6 +202,7 @@ const char STR_SUBTYPE_E129[] =       "\x04""E129""C186";
 const char STR_SUBTYPE_FX[] =         "\x06""FX816\0""FX620\0""9630\0 ""Q560\0 ""QF012\0""BM26\0 ""A570\0 ""FX8820";
 const char STR_SUBTYPE_SGF22[] =      "\x04""F22\0""F22S""J20\0""CX10""T28\0""F35\0";
 const char STR_SUBTYPE_JIABAILE[] =   "\x04""Std\0""Gyro";
+const char STR_SUBTYPE_H36[] =        "\x03""Std""Aur";
 #define NO_SUBTYPE		nullptr
 
 #ifdef SEND_CPPM
@@ -378,7 +379,7 @@ const mm_protocol_definition multi_protocols[] = {
 		{PROTO_GW008,      STR_GW008,     NO_SUBTYPE,            0, OPTION_NONE,    0, 0, SW_NRF,    GW008_init,      GW008_callback      },
 	#endif
 	#if defined(H36_NRF24L01_INO)
-		{PROTO_H36,        STR_H36,       NO_SUBTYPE,            0, OPTION_NONE,    0, 0, SW_NRF,    H36_init,        H36_callback        },
+		{PROTO_H36,        STR_H36,       STR_SUBTYPE_H36,       2, OPTION_NONE,    0, 0, SW_NRF,    H36_init,        H36_callback        },
 	#endif
 	#if defined(H8_3D_NRF24L01_INO)
 		{PROTO_H8_3D,      STR_H8_3D,     STR_SUBTYPE_H83D,      4, OPTION_NONE,    0, 0, SW_NRF,    H8_3D_init,      H8_3D_callback      },

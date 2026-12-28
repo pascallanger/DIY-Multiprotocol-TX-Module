@@ -39,13 +39,16 @@ static void __attribute__((unused)) H36_send_packet()
 		XN297_Hopping(hopping_frequency_no);
 	}
 
-	packet[0] = 0x2E; 							// constant?
+	if(sub_protocol==H36_STD)
+		packet[0] = 0x2E; 							// model?
+	else
+		packet[0] = 0x21; 							// model?
 	memcpy(&packet[2],rx_tx_addr,3);
 	if(IS_BIND_IN_PROGRESS)
 	{//Bind
 		memcpy(&packet[5],hopping_frequency,4);
 		memset(&packet[9], 0x00, 3);
-		packet[12] = 0xED; 						// constant?
+		packet[12] = 0xED; 							// constant?
 		bind_counter--;
 		if(bind_counter == 0)
 			BIND_DONE;
@@ -56,11 +59,23 @@ static void __attribute__((unused)) H36_send_packet()
 		packet[6] = convert_channel_8b(RUDDER);
 		packet[7] = convert_channel_8b(ELEVATOR);
 		packet[8] = convert_channel_8b(AILERON);
-		packet[9] = GET_FLAG(CH6_SW,  0x02)		//Headless
-				   |GET_FLAG(CH7_SW,  0x04);	//RTH(temporary)
-		packet[10] = 0x20; 						//Trim A centered(0x20)
-		packet[11] = CH5_SW?0x60:0x20;			//Flip(0x40)|Trim E centered(0x20)
-		packet[12] = 0xA0; 						//High(0x80)/Low(0x40) rates|Trim R centered(0x20)?
+		if(sub_protocol==H36_STD)
+		{
+			packet[9] = GET_FLAG(CH6_SW,  0x02)		//Headless
+					   |GET_FLAG(CH7_SW,  0x04);	//RTH(temporary)
+			packet[10] = 0x20; 						//Trim A centered(0x20)
+			packet[11] = CH5_SW?0x60:0x20;			//Flip(0x40)|Trim E centered(0x20)
+			packet[12] = 0xA0; 						//High(0x80)/Low(0x40) rates|Trim R centered(0x20)?
+		}
+		else
+		{
+			packet[9] = GET_FLAG(CH5_SW,  0x40)		//Tornado 360°(0x40)
+					   |GET_FLAG(CH7_SW,  0x80);	//|Emergency stop(0x80)
+													//|Start/Stop(0x08)|90°(0x04)
+			packet[10] = CH6_SW?0xA0:0x20;			//Orbit(0x80)|Long press rate?(0x40)|Trim A centered(0x20)
+			packet[11] = 0x20;						//Trim E centered(0x20)
+			packet[12] = 0xC0 | 0x20; 				//High(0xC0)/Med(0x80)/Low(0x40)rates|Trim R centered(0x20)?
+		}
 	}
 	//crc
 	packet[1]=0xAA;

@@ -166,7 +166,7 @@ end
 
 local function draw()
   lcd.clear()
-  drawTitle("Spektrum VTX")
+  drawTitle("DSM VTX")
   local font = colorLcd and 0 or SMLSIZE
   local y = colorLcd and 40 or 10
   local dy = colorLcd and 26 or 9

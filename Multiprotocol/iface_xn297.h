@@ -45,7 +45,7 @@ static void __attribute__((unused)) XN297_SetPower();
 static void __attribute__((unused)) XN297_SetFreqOffset();
 static bool __attribute__((unused)) XN297_IsPacketSent();
 static uint8_t __attribute__((unused)) XN297_scramble_byte();
-#ifdef XN297DUMP_NRF24L01_INO
+#if defined(XN297DUMP_NRF24L01_INO) || defined(HYPERGO_T3F_NRF24L01_INO)
 static uint16_t __attribute__((unused)) XN297_crc_xorout(bool, uint16_t);
 #endif
 

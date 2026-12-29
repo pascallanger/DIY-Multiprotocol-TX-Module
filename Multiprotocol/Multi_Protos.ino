@@ -142,6 +142,7 @@ const char STR_SUBTYPE_V2X2[] =       "\x06""Std\0  ""JXD506""MR101\0";
 	const char STR_SUBTYPE_DSM[] =        "\x04""--->""--->""X 1F""X 2F""Auto""R 1F""----";
 #endif
 const char STR_SUBTYPE_DEVO[] =       "\x04""8ch\0""10ch""12ch""6ch\0""7ch\0";
+const char STR_SUBTYPE_HYPERGO[] =     "\x05""Drive""Learn";
 const char STR_SUBTYPE_YD717[] =      "\x07""Std\0   ""SkyWlkr""Syma X4""XINXUN\0""NIHUI\0 ";
 const char STR_SUBTYPE_KN[] =         "\x06""WLtoys""FeiLun";
 const char STR_SUBTYPE_SYMAX[] =      "\x03""Std""X5C";
@@ -403,7 +404,7 @@ const mm_protocol_definition multi_protocols[] = {
 		{PROTO_HUBSAN,     STR_HUBSAN,    STR_SUBTYPE_HUBSAN,    3, OPTION_VIDFREQ, 0, 0, SW_A7105,  HUBSAN_init,     HUBSAN_callback     },
 	#endif
 	#if defined(HYPERGO_T3F_NRF24L01_INO)
-		{PROTO_HYPERGO_T3F,STR_HYPERGO_T3F,NO_SUBTYPE,            0, OPTION_NONE,    0, 0, SW_NRF,    HYPERGO_T3F_init,HYPERGO_T3F_callback},
+		{PROTO_HYPERGO_T3F,STR_HYPERGO_T3F,STR_SUBTYPE_HYPERGO,  2, OPTION_NONE,    0, 0, SW_NRF,    HYPERGO_T3F_init,HYPERGO_T3F_callback},
 	#endif
 	#if defined(IKEAANSLUTA_CC2500_INO)
 		{PROTO_IKEAANSLUTA,STR_IKEAANSLUTA,NO_SUBTYPE,           0, OPTION_OPTION,  0, 0, SW_CC2500, IKEAANSLUTA_init,IKEAANSLUTA_callback },

@@ -1,9 +1,9 @@
 local toolName = "TNS|DSM VTX|TNE"
 
 -- Spektrum VTX control on a MULTI-Module (DSM): sets a video transmitter's
--- band, channel, power and pit mode through the flight controller (Betaflight:
--- Spektrum VTX control), as the VTX menu of Spektrum radios does: change
--- the values, then SEND.
+-- band, channel, power and pit mode, as the VTX menu of Spektrum radios does:
+-- change the values, then SEND. The VTX is a Spektrum one (SPMVT1000) or any
+-- that a Betaflight flight controller drives (Spektrum VTX control).
 -- SEND passes the 2 VTX words (0xE0xx, Betaflight's io/spektrum_vtx_control.h
 -- layout: band<<5|channel and pit<<4|region<<3|power) to the module over the
 -- DSM Lua buffer: "DSM", 0x70, 'V', the words' 4 bytes. The module (DSM_VTX in

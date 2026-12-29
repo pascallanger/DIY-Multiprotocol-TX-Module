@@ -310,6 +310,9 @@
 //Enable DSM Forward Programming
 #define DSM_FWD_PGM
 
+//Enable Spektrum VTX control: the "DSM VTX" Lua script sets the video transmitter's band, channel, power and pit mode
+#define DSM_VTX
+
 /**************************/
 /*** FAILSAFE SETTINGS  ***/
 /**************************/

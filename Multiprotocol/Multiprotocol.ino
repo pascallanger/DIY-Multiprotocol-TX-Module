@@ -257,7 +257,7 @@ uint8_t packet_in[TELEMETRY_BUFFER_SIZE];//telemetry receiving packets
 		uint8_t HoTT_SerialRX_val=0;
 		bool HoTT_SerialRX=false;
 	#endif
-	#ifdef DSM_FWD_PGM
+	#if defined(DSM_FWD_PGM) || defined(DSM_VTX)
 		uint8_t DSM_SerialRX_val[7];
 		bool DSM_SerialRX=false;
 	#endif
@@ -1584,7 +1584,7 @@ void update_serial_data()
 				HoTT_SerialRX=true;
 			}
 		#endif
-		#ifdef DSM_FWD_PGM
+		#if defined(DSM_FWD_PGM) || defined(DSM_VTX)
 			if(protocol==PROTO_DSM && rx_len==27+7)
 			{//Protocol waiting for 7 bytes
 				memcpy(DSM_SerialRX_val, (const void *)&rx_ok_buff[27],7);

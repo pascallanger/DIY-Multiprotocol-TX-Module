@@ -53,6 +53,18 @@ enum {
 	DSM_CH2_READ_B,
 };
 
+#if defined(DSM_VTX)
+  // Spektrum VTX control: the Lua script sends 2 words 0xExxx (Betaflight's
+  // layout: low bytes band<<5|channel and pit<<4|region<<3|power) as
+  // 0x70 'V' hi lo hi lo over the DSM Lua buffer. They replace the last 2
+  // slots of the lower frame (the receiver keeps those channels' values)
+  // DSM_VTX_REPEAT times, DSM_VTX_FRAMES lower frames (22 ms) apart, as
+  // Spektrum radios do.
+  #define DSM_VTX_REPEAT  4
+  #define DSM_VTX_FRAMES  12
+  uint8_t DSM_vtx[4], DSM_vtx_count = 0, DSM_vtx_wait;
+#endif
+
 #if defined(DSM_X_PLUS)
   #define XP_CH   CH13    // X-Plus channel placeholder in frame
   uint8_t x_plus_ch = 0;  // X-Plus channel currently multiplexing
@@ -277,6 +289,25 @@ static void __attribute__((unused)) DSM_build_data_packet(uint8_t upper)
 		packet[i*2+2] = value >> 8;
 		packet[i*2+3] = value;
 	}
+	#ifdef DSM_VTX
+		if(upper==0)
+		{
+			if(DSM_SerialRX && DSM_SerialRX_val[0]==0x70 && DSM_SerialRX_val[1]=='V'
+				&& (DSM_SerialRX_val[2]&0xF0)==0xE0 && (DSM_SerialRX_val[4]&0xF0)==0xE0)
+			{ // VTX words only: a channel word could move a servo
+				memcpy(DSM_vtx, &DSM_SerialRX_val[2], 4);
+				DSM_vtx_count = DSM_VTX_REPEAT;
+				DSM_vtx_wait = 0;
+				DSM_SerialRX = false;
+			}
+			if(DSM_vtx_count && DSM_vtx_wait-- == 0)
+			{
+				memcpy(&packet[12], DSM_vtx, 4);	// last 2 slots
+				DSM_vtx_count--;
+				DSM_vtx_wait = DSM_VTX_FRAMES - 1;
+			}
+		}
+	#endif
 	#ifdef DSM_FWD_PGM
 		if(upper==0 && DSM_SerialRX && (DSM_SerialRX_val[0]&0xF8)==0x70 )
 		{ // Send forward programming data if available
@@ -665,6 +696,9 @@ void DSM_init()
 	CYRF_SetTxRxMode(TX_EN);
 	//
 	DSM_update_channels();
+	#ifdef DSM_VTX
+		DSM_vtx_count = 0;
+	#endif
 	//
 	if(IS_BIND_IN_PROGRESS)
 	{

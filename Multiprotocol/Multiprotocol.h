@@ -137,6 +137,7 @@ enum PROTOCOLS
 	PROTO_WPL		= 107,	// =>NRF24L01
 	PROTO_ARES		= 108,	// =>CC2500
 	PROTO_MOFLY		= 109,	// =>CC2500 & NRF24L01
+	PROTO_HYPERGO_T3F	= 111,	// =>NRF24L01 (MJX T3F / Hyper Go 43308)
 	PROTO_FRSKYA	= 112,	// =>CC2500
 	
 	PROTO_NANORF	= 126,	// =>NRF24L01
@@ -915,6 +916,8 @@ enum {
 #define XK2_EEPROM_OFFSET		1271	// RX ID checksum, 1 byte per model, end is 1271+64=1335
 #define JIABAILE_EEPROM_OFFSET	1335	// RX ID, 3 bytes per model, end is 1335+64*3=1527
 #define TFHSS_EEPROM_OFFSET		1527	// RX ID, 4 bytes per model, end is 1527+64*4=1783
+#define HYPERGO_T3F_EEPROM_OFFSET 1783	// 22 bytes, end is 1805
+enum HYPERGO_T3F { HYPERGO_T3F_DRIVE = 0, HYPERGO_T3F_LEARN = 1 };
 //#define CONFIG_EEPROM_OFFSET 	1783	// Current configuration of the multimodule
 
 /* STM32 Flash Size */

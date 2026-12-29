@@ -113,6 +113,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [Hontai](Protocols_Details.md#HONTAI---26)||26|HONTAI|JJRCX1|X5C1|FQ777_951|XKK170||||NRF24L01|XN297
 [HoTT](Protocols_Details.md#HoTT---57)||57|Sync|No_Sync|||||||CC2500|
 [Hubsan](Protocols_Details.md#HUBSAN---2)||2|H107|H301|H501||||||A7105|
+[HyperGo T3F](Protocols_Details.md#HyperGo-T3F---111)||111|||||||||NRF24L01|XN297
 [J6Pro](Protocols_Details.md#J6Pro---22)||22|||||||||CYRF6936|
 [JIABAILE](Protocols_Details.md#JIABAILE---102)||102|Std|Gyro|||||||NRF24L01|XN297
 [JJRC345](Protocols_Details.md#JJRC345---71)||71|JJRC345|SkyTmblr|||||||NRF24L01|XN297
@@ -359,6 +360,35 @@ A|E|T|R|RTH|LIGHT|PICTURE|VIDEO|HEADLESS|GPS_HOLD|ALT_HOLD|FLIP|FMODES
 H122D: FLIP
 
 H123D: FMODES -> -100%=Sport mode 1,0%=Sport mode 2,+100%=Acro
+
+## HyperGo T3F - *111*
+TX: MJX T3F or T3G; RX: MJX Hyper Go 43308 (PAN2110-based variant).
+
+The fallback ID `D6 7E A8 EF 47` and hop sequence below were captured from one T3F/43308 pair. Learn copies the corresponding values from a linked original transmitter. Compatibility with other variants is not guaranteed.
+
+Bind uses channels 61/79/43, listens for a receiver reply for up to approximately three seconds, then sends the ID echo and four `0x50` packets before switching to the data address.
+
+Data address: `D6 7E A8 EF 47`; data channels: 75/64/53; 13-byte packets at approximately 10 ms intervals.
+
+CH1|CH2|CH3|CH4|CH5|CH6|CH7|CH8
+---|---|---|---|---|---|---|---
+ST|TH|Unused|Unused|Unused|LED|ST_Trim|GYRO
+
+### Sub_protocol Drive - *0*
+Uses the learned data, or the captured pair above if nothing has been learned.
+
+### Sub_protocol Learn - *1*
+Copies the TX ID, RX ID, data address and hop sequence from the original transmitter. The learned record is shared by this protocol; learning another transmitter overwrites the previous record.
+
+1. Raise the car's wheels off the ground. Turn on the original transmitter and car and ensure they are linked.
+2. Select **HyperGo T3F / Learn** on the MULTI radio, with its module close to the original transmitter. Discover telemetry sensors if necessary and watch RSSI: 50 = searching, 60 = transmitter heard but not linked, 70 = unknown format, 80/90 = copying, 100 = saved. Keep the radio powered until 100 appears.
+3. Turn off the original transmitter and car. Select **HyperGo T3F / Drive**, power on the car, and press **Bind** on the MULTI radio if needed.
+4. With the wheels still raised, check steering, throttle and failsafe before driving. If control is intermittent, try the MULTI Low Power setting.
+
+- LED: low = off, high = on.
+- GYRO: proportional range 0–100; assign a knob to CH8.
+- Throttle is centered at 0; the lower and upper sides encode reverse and forward respectively.
+- CH3–CH5 are currently unused. The packet is fixed to the 100% rate flag.
 
 ## JOYSWAY - *84*
 

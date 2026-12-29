@@ -41,7 +41,7 @@ static uint8_t __attribute__((unused)) XN297_unscramble_crc(uint8_t b)
 	return b;
 }
 
-#ifdef XN297DUMP_NRF24L01_INO
+#if defined(XN297DUMP_NRF24L01_INO) || defined(HYPERGO_T3F_NRF24L01_INO)
 // XN297Dump computes the CRC from 0xB5D2 over the bits as sent: the xorout is the
 // difference for a CRC over 'bits' bits, the CRC of the scramble bits plus the
 // scramble of the CRC bits.
